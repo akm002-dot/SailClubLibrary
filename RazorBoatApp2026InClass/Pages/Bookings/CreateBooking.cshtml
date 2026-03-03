@@ -1,0 +1,49 @@
+﻿@page
+@model RazorBoatApp2026InClass.Pages.Bookings.CreateBookingModel
+@{
+    ViewData["Title"] = "CreateBooking";
+
+    <h1>
+    Create Booking
+    </h1>
+}
+
+
+    <div class="form-group">
+</div> 
+Boat ID: @Model.TheBookedBoat.Id<br />
+Boat SailNumber: @Model.TheBookedBoat.SailNumber<br />
+Boat Model: @Model.TheBookedBoat.Model<br />
+Boat year of contruction: @Model.TheBookedBoat.YearOfConstruction<br />
+    <br />
+<form method="post">
+
+    <div class="form-group">
+        <label asp-for="ID"></label>
+        <input asp-for="ID" class="form-control"/>
+    </div>
+
+    <div class="form-group">
+        <label asp-for="PhoneNumber"></label>
+        <input asp-for="PhoneNumber" class="form-control" />
+    </div>
+     <div class="form-group">
+         <label asp-for="StartDate"></label>
+         <input asp-for="StartDate" class="form-control" />
+     </div>
+    <div>
+         <label asp-for="EndDate"></label>
+         <input asp-for="EndDate" class="form-control" />
+    </div>
+    <div class="form-group">
+        <label asp-for="Destination"> </label>
+        <input asp-for="Destination" class="form-control" />
+    </div>
+    <div>
+        <input type="submit" value="Create Booking" class="btn btn-primary" />
+    </div>
+    <br />
+    <div>
+        <input type="Submit" class="btn btn-warning" value="Cancel" />
+    </div>
+</form>

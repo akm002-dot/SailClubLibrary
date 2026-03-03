@@ -1,0 +1,28 @@
+﻿@page
+@model RazorBoatApp2026InClass.Pages.Boats.DeleteBoatModel
+@{
+    ViewData["Title"] = "Delete boat";
+}
+
+<h1> Delete boat</h1>
+<form method="post">
+
+<input type="hidden"
+name="sailNumber"
+value="@Model.DeleteBoat.SailNumber" />
+   
+
+<label>Boat ID</label> @Model.DeleteBoat.Id<br />
+<label>Boat SailNumber</label> @Model.DeleteBoat.SailNumber<br />
+<label>Boat year of contruction</label> @Model.DeleteBoat.YearOfConstruction<br />
+
+    <input type="submit"
+           asp-page-handler="Delete"
+           value="Delete boat"
+           class="btn btn-danger" />
+
+<input type="Submit" 
+class="btn btn-warning" 
+value="Cancel" />
+
+</form>

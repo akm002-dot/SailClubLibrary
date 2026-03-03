@@ -1,0 +1,44 @@
+﻿@page
+@using SailClubLibrary.Models
+@model RazorBoatApp2026InClass.Pages.Bookings.IndexModel
+@{
+    ViewData["Title"] = "ListOfBookings";
+}
+<h1>List of Bookings</h1>
+<form method="get">
+    <br />
+   
+    <table class="table">
+        <thead>
+            <tr>
+                <th>Id</th>
+                <th>StartDate</th>
+                <th>EndDate </th>
+                <th>IsActive </th>
+                <th>SailCompleted </th>
+                <th>Destination </th>
+                <th>TheBoat </th>
+                <th>TheMember </th>
+            </tr>
+        </thead>
+
+        <tbody>
+            @foreach (Booking item in Model.Bookings)
+            {
+                <tr>
+                    <td> @item.Id </td>
+                    <td> @item.StartDate </td>
+                    <td> @item.EndDate </td>
+                    <td> @item.IsActive </td>
+                    <td> @item.SailCompleted </td>
+                    <td> @item.Destination </td>
+                    <td> @item.TheBoat.SailNumber </td>
+                    <td> @item.TheMember.PhoneNumber </td>
+                    @* <td><a asp-page="DeleteBooking" asp-route-sailNumber="@item.TheBoat.SailNumber" class="btn btn-danger">Delete</a></td> *@
+                    
+                </tr>
+            }
+
+        </tbody>
+    </table>
+</form>

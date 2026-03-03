@@ -1,0 +1,27 @@
+﻿@page
+@using SailClubLibrary.Models
+@model RazorBoatApp2026InClass.Pages.Members.DeleteMemberModel
+@{
+    ViewData["Title"] = "Delete Member";
+}
+<h1>
+    Delete Member
+</h1>
+<p>
+    Write the phone number of the member you want to delete.
+</p>
+<form method="post">
+  
+    <div class="form-group">
+        <label asp-for="PhoneNumber"></label>
+        <input asp-for="PhoneNumber" class="form-control" />
+    </div>
+
+    <div>
+        <input type="submit" value="Delete a member" class="btn btn-primary" />
+    </div>
+    <br />
+    <input type="Submit" class= "btn btn-warning" value="Cancel"/>
+    
+
+</form>

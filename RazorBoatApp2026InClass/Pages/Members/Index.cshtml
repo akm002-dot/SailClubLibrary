@@ -1,0 +1,101 @@
+﻿@page
+@using SailClubLibrary.Models
+@model RazorBoatApp2026InClass.Pages.Members.IndexModel
+@{
+    ViewData["Title"] = "Member list";
+}
+
+<h1>
+    List of members
+</h1>
+
+<form method="get">
+
+    <p>
+        <a asp-page="CreateMember" class="btn btn-primary"> Create a new member</a>
+    </p>
+
+    search: <input type="text" asp-for="@Model.FilterCriteria"/>
+    
+    <input type= "submit" value="Filter"/>
+    <select asp-for="@Model.FilterBy" class="form-select d-inline-block" style="width:auto; margin-left:8px;">
+        <option value="All">All</option>
+        <option value="FirstName">FristName</option>
+        <option value="SurName">SurName</option>
+        <option value="PhoneNumber">PhoneNumber</option>
+        <option value="Mail">Mail</option>
+        <option value="City">City</option>
+        <option value="ID">ID</option>
+        
+    </select>
+
+    
+
+
+    <br />
+
+    <input type="radio"
+           asp-for="SelectedMemberType"
+           value=""
+           checked="@(Model.SelectedMemberType == null)" />
+           
+    <label>All</label>
+    <br />
+    @foreach (var type in Enum.GetValues<MemberType>())
+        {
+            <input type="radio"
+                asp-for="SelectedMemberType"
+                value="@type" />
+        <label>@type</label>
+        <br />
+        }
+
+<br />
+
+<table class="table">
+    <thead>
+        <tr> 
+            <th>FirstName</th>
+            <th>SurName</th>
+            <th>Address</th>
+               
+                <th>
+                        <button type="submit" class="btn btn-link" name="SortBy" value="ID">ID</button>
+                </th>
+                <th>
+                    <button type="submit" class="btn btn-link" name="SortBy" value="City">City</button>
+                </th>
+                <th>
+                    <button type="submit" class="btn btn-link" name="SortBy" value="PhoneNumber">PhoneNumber</button>
+                </th>
+            <th>TheMemberRole</th>
+            <th>TheMemberType</th>
+
+
+        </tr>
+
+    </thead>
+
+    
+
+    <tbody>
+        @foreach (Member item in Model.Members)
+        {
+            <tr>
+                <td>@item.FirstName</td>
+                <td>@item.SurName</td>
+                <td>@item.Address</td>
+                <td>@item.Id</td>
+                <td>@item.City</td>
+                <td>@item.PhoneNumber</td>
+                <td>@item.Mail</td>
+                <td>@item.TheMemberRole</td>
+                <td>@item.TheMemberType</td>
+                <td><a asp-page="DeleteMember" asp-route-phoneNumber="@item.PhoneNumber" class="btn btn-danger">Delete</a></td>
+                <td><a asp-page="UpdateMember" asp-route-phoneNumber="@item.PhoneNumber" class="btn btn-primary">Update</a></td>
+            </tr>        
+        }       
+    </tbody>
+
+</table>
+</form>
