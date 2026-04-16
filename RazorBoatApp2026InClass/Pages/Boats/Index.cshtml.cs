@@ -9,7 +9,7 @@ namespace RazorBoatApp2026InClass.Pages.Boats
 {
     public class IndexModel : PageModel
     {
-        private IBoatRepository bRepo;
+        private IBoatRepoAsync bRepo;
         public List<Boat> Boats { get; set; }
 
         [BindProperty(SupportsGet = true)]
@@ -19,19 +19,19 @@ namespace RazorBoatApp2026InClass.Pages.Boats
         [BindProperty(SupportsGet = true)]
         public string FilterCriteria { get; set; }
 
-        public IndexModel(IBoatRepository boatRepository)
+        public IndexModel(IBoatRepoAsync boatRepository)
         {
             bRepo = boatRepository;
         }
-        public void OnGet()
+        public async Task OnGetAsync()
         {
             if (!string.IsNullOrEmpty(FilterCriteria))
             {
-                Boats = bRepo.FilterBoats(FilterCriteria);
+                Boats = await bRepo.FilterBoatsAsync(FilterCriteria);
             }
             else
             {
-                Boats = bRepo.GetAllBoats();
+                Boats = await bRepo.GetAllBoatsAsync();
             }
             Sorts();
         }

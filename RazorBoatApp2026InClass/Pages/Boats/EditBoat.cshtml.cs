@@ -7,25 +7,25 @@ namespace RazorBoatApp2026InClass.Pages.Boats
 {
     public class EditBoatModel : PageModel
     {
-        private IBoatRepository _repo;
+        private IBoatRepoAsync _repo;
         [BindProperty]
         public Boat BoatToUpdate { get; set; }
-        public EditBoatModel(IBoatRepository boatRepository)
+        public EditBoatModel(IBoatRepoAsync boatRepository)
         {
             _repo = boatRepository;
         }
-        public void OnGet(string sailNumber)
+        public async Task OnGetAsync(string sailNumber)
         {
-            BoatToUpdate = _repo.SearchBoat(sailNumber);
+            BoatToUpdate = await _repo.SearchBoatAsync(sailNumber);
         }
-        public IActionResult OnPostUpdate()
+        public async Task<IActionResult> OnPostUpdate()
         {
-            _repo.UpdateBoat(BoatToUpdate);
+            await _repo.UpdateBoatAsync(BoatToUpdate);
             return RedirectToPage("Index");
         }
-        public IActionResult OnPostDelete()
+        public async Task<IActionResult> OnPostDelete()
         {
-            _repo.RemoveBoat(BoatToUpdate.SailNumber);
+            await _repo.RemoveBoatAsync(BoatToUpdate.SailNumber);
             return RedirectToPage("Index");
         }
     }
