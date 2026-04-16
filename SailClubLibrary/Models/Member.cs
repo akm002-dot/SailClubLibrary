@@ -18,9 +18,13 @@ namespace SailClubLibrary.Models
         public string Address { get; set; }
         public string City { get; set; }
         public string Mail { get; set; }
+
         public MemberType TheMemberType { get; set; }
         public MemberRole TheMemberRole { get; set; }
         public int Id { get; set; }
+
+        public string MemberImage { get; set; }
+
         #endregion
 
         #region Constructor

@@ -7,27 +7,27 @@ namespace RazorBoatApp2026InClass.Pages.Boats
 {
     public class DeleteBoatModel : PageModel
     {
-        private IBoatRepository _repo;
-        
+        private IBoatRepoAsync _repo;
+        //private IBoatRepository _repo;
         public Boat DeleteBoat { get; set; }
-        public DeleteBoatModel(IBoatRepository boatRepository)
+        public DeleteBoatModel(IBoatRepoAsync boatRepository)
         {
             _repo = boatRepository;
         }
 
-        public IActionResult OnGet(string sailNumber)
+        public async Task<IActionResult> OnGet(string sailNumber)
         {
-            DeleteBoat = _repo.SearchBoat(sailNumber);
+            DeleteBoat =  await _repo.SearchBoatAsync(sailNumber);
             return Page();
         }
-        public IActionResult OnPostDelete(string sailNumber)
+        public async Task<IActionResult> OnPostDelete(string sailNumber)
         {
-            _repo.RemoveBoat(sailNumber);
+            await _repo.RemoveBoatAsync(sailNumber);
             return RedirectToPage("Index");
         }
         public IActionResult OnPost()
         {
-           
+
             return RedirectToPage("Index");
         }
     }

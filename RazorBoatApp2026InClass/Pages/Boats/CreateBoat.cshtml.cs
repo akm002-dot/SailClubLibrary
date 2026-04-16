@@ -8,11 +8,11 @@ namespace RazorBoatApp2026InClass.Pages.Boats
 {
     public class CreateBoatModel : PageModel
     {
-        private IBoatRepository _repo;
+        private IBoatRepoAsync _repo;
 
         [BindProperty]
         public Boat NewBoat { get; set; }
-        public CreateBoatModel(IBoatRepository boatRepository)
+        public CreateBoatModel(IBoatRepoAsync boatRepository)
         {
             _repo = boatRepository;
         }
@@ -20,7 +20,7 @@ namespace RazorBoatApp2026InClass.Pages.Boats
         {
             
         }
-        public IActionResult OnPost()
+        public async Task<IActionResult> OnPostAsync()
         {
             if(!ModelState.IsValid)
             {
@@ -28,7 +28,7 @@ namespace RazorBoatApp2026InClass.Pages.Boats
             }
             try
             {
-                _repo.AddBoat(NewBoat);
+                await _repo.AddBoatAsync(NewBoat);
             }
             catch(BoatSailnumberExistsException ex)
             {
